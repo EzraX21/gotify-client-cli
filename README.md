@@ -22,7 +22,32 @@
 
 ## 📦 安装
 
-### 方式一：下载可执行文件（推荐，不用装 Python）
+### 方式一：一条命令安装（推荐）
+
+Linux / macOS：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EzraX21/gotify-client-cli/main/install.sh | sh
+```
+
+Windows（PowerShell）：
+
+```powershell
+irm https://raw.githubusercontent.com/EzraX21/gotify-client-cli/main/install.ps1 | iex
+```
+
+脚本做的事：识别系统和架构 → 从最新 Release 下载对应的单文件可执行程序 →
+校验 SHA256 → 装到 `~/.local/bin`（Windows 是 `%LOCALAPPDATA%\gotify-client-cli`）→
+提示把目录加进 PATH（Windows 会自动写用户 PATH）。
+
+装指定版本 / 指定目录：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EzraX21/gotify-client-cli/main/install.sh \
+  | sh -s -- --version v0.2.0 --dir ~/bin
+```
+
+### 方式二：手动下载
 
 到 [Releases](https://github.com/EzraX21/gotify-client-cli/releases) 下载对应平台的文件：
 
@@ -36,29 +61,22 @@
 每个文件旁边都有 `.sha256`，可以先核对再运行。
 
 ```bash
-# Linux / macOS：解压后加执行权限
 tar -xzf gotify-client-cli-linux-x64.tar.gz
 chmod +x gotify-client-cli
 ./gotify-client-cli --version
-
-# Windows：解压 zip，在 PowerShell / cmd 里运行
-.\gotify-client-cli.exe --version
 ```
 
-> 想放进 `PATH`：Linux/macOS `sudo mv gotify-client-cli /usr/local/bin/`，
-> Windows 把解压目录加进系统 PATH。
 > 首次在 macOS 运行若提示「无法验证开发者」：右键 → 打开，或
 > `xattr -d com.apple.quarantine gotify-client-cli`（二进制没有签名）。
-> Windows 的 SmartScreen 提示同理，点「更多信息 → 仍要运行」。
+> Windows 的 SmartScreen 同理，点「更多信息 → 仍要运行」。
 
-### 方式二：从源码装（需要 Python 3.10+）
+### 方式三：从源码装（需要 Python 3.10+）
 
 ```bash
-# 用 uv（核心库会从 PyPI 自动装上）
 uv tool install git+https://github.com/EzraX21/gotify-client-cli
 ```
 
-> 本包**不发布到 PyPI**，上面两种方式二选一即可。
+> 本包**不发布到 PyPI**，上面三种方式选一种即可。
 > 只想在 Python 代码里发推送？装核心库 `pip install gotify-client` 就够了，不需要本包。
 
 ## ⚙️ 配置
