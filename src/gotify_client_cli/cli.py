@@ -73,20 +73,21 @@ def _read_file(path: str) -> str:
     if path == "-":
         return _read_stdin()
     target = Path(path)
+    # 先判目录：Windows 上读目录抛的是 PermissionError，会被下面的 OSError 吞掉
+    if target.is_dir():
+        raise ValueError(f"{path} 是目录，不是文件")
     try:
         raw = target.read_bytes()
     except FileNotFoundError:
         raise ValueError(f"找不到文件: {path}") from None
-    except IsADirectoryError:
-        raise ValueError(f"{path} 是目录，不是文件") from None
     except OSError as exc:
         raise ValueError(f"读取 {path} 失败: {exc}") from None
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
         raise ValueError(f"{path} 不是 UTF-8 文本，请先转成 UTF-8 再发") from None
-    # Windows 记事本会写 BOM；末尾换行和管道输入一样去掉
-    text = text.lstrip("\ufeff").rstrip("\r\n")
+    # Windows 记事本会写 BOM；把 CRLF 统一成 LF，再把末尾换行去掉（和管道输入一致）
+    text = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
     if not text.strip():
         raise ValueError(f"{path} 的内容是空的")
     return text

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import stat
+import sys
 
 import pytest
 from typer.testing import CliRunner
@@ -146,6 +147,10 @@ class TestConfigCommand:
         assert cfg["app_token"] == "SECRET"
         assert cfg["default_title"] == "我的通知"
 
+    @pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="Windows 没有 POSIX 权限位，os.chmod 只影响只读标志",
+    )
     def test_config_file_is_0600(self, isolated_home):
         runner.invoke(
             app,
