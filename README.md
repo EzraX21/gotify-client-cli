@@ -13,6 +13,13 @@
 
 ![gotify-client-cli 终端演示](docs/demo.gif)
 
+上面这 4 步都是真实运行：
+
+1. `send`：发一条高优先级通知，卡片里能看到消息 ID、标题、优先级和正文。
+2. 管道输入：`echo ... | gotify-client-cli send`，适合 cron / 监控脚本。
+3. `send -f report.md -m`：把整个 Markdown 文件当正文发出去，按 Markdown 渲染。
+4. `profiles`：列出配置好的多套服务器，只显示名字和地址，不显示 token。
+
 ## 📦 安装
 
 ```bash
