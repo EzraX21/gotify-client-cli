@@ -1,0 +1,80 @@
+[project]
+name = "gotify-client-cli"
+# 注意：uv_build 0.13.x 不支持 dynamic = ["version"]，因此版本号在此处静态声明。
+# 它必须与 src/gotify_client_cli/__init__.py 的 __version__ 保持一致。
+version = "0.2.0"
+description = "gotify-client 的命令行工具（Typer + Rich 彩色终端），依赖核心库 gotify-client"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "EzraX21", email = "xjr119911@gmail.com" }
+]
+keywords = ["gotify", "push", "notification", "cli", "typer", "rich"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Monitoring",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+dependencies = [
+    # 核心推送逻辑在这个包里，本仓库只做命令行层
+    "gotify-client>=0.2.0",
+    "rich>=13.0.0",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "pre-commit>=3.7.0",
+]
+
+[project.scripts]
+# 保留 gotify-client 这个名字，老用户的肌肉记忆不用改
+gotify-client = "gotify_client_cli._entry:main"
+gotify-client-cli = "gotify_client_cli._entry:main"
+
+[project.urls]
+Homepage = "https://github.com/EzraX21/gotify-client-cli"
+Repository = "https://github.com/EzraX21/gotify-client-cli"
+Issues = "https://github.com/EzraX21/gotify-client-cli/issues"
+Changelog = "https://github.com/EzraX21/gotify-client-cli/blob/main/CHANGELOG.md"
+Core = "https://github.com/EzraX21/gotify-client"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "gotify_client_cli"
+
+# gotify-client 0.2.0 还没发布到 PyPI（核心库拆分的 PR 待合并），
+# 先用 git 分支解析。核心库发版后删掉这段、只留上面的 "gotify-client>=0.2.0"。
+[tool.uv.sources]
+gotify-client = { git = "https://github.com/EzraX21/gotify-client", branch = "feat/split-out-cli" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "BLE"]
+# 中文注释与提示语里不可避免的长行，以及 deliberately 的宽泛捕获
+ignore = ["E501", "BLE001", "UP006", "UP035", "UP045"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
