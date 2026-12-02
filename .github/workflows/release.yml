@@ -23,8 +23,8 @@ jobs:
             asset: gotify-client-cli-linux-x64
           - os: windows-latest
             asset: gotify-client-cli-windows-x64
-          # macos-13 是 Intel，macos-latest 现在是 Apple Silicon
-          - os: macos-13
+          # macos-15-intel 是 Intel 机器（macos-13 已从 runner 列表移除，会永远排队）
+          - os: macos-15-intel
             asset: gotify-client-cli-macos-x64
           - os: macos-latest
             asset: gotify-client-cli-macos-arm64
@@ -70,6 +70,7 @@ jobs:
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
           files: |
             ${{ matrix.asset }}.tar.gz
             ${{ matrix.asset }}.tar.gz.sha256

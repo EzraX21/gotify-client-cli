@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.1] - 2026-12-02
+
+### 修复
+
+- Release 的 macOS Intel 产物改用 `macos-15-intel` runner。原来的 `macos-13`
+  已从 GitHub runner 列表移除，任务会一直排队不执行。
+- Release notes 自动生成。
+
 ## [0.2.0] - 2026-12-02
 
 从 `gotify-client` 0.1.x 中拆出命令行工具，成为独立项目。
