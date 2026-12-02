@@ -1,0 +1,78 @@
+name: Release
+
+# 打 v* tag 时构建各平台的单文件可执行程序，直接挂到 GitHub Release。
+# 不发布到 PyPI：这个包只提供命令行工具，用户下载即用。
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: gotify-client-cli-linux-x64
+          - os: windows-latest
+            asset: gotify-client-cli-windows-x64
+          # macos-13 是 Intel，macos-latest 现在是 Apple Silicon
+          - os: macos-13
+            asset: gotify-client-cli-macos-x64
+          - os: macos-latest
+            asset: gotify-client-cli-macos-arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # packaging extra 里就包含 pyinstaller
+        run: uv sync --locked --all-extras
+
+      - name: Build single-file executable
+        run: uv run pyinstaller --onefile --clean --noconfirm --name gotify-client-cli packaging/launcher.py
+
+      - name: Smoke-test the executable
+        shell: bash
+        run: |
+          ./dist/gotify-client-cli${EXE} --version
+          ./dist/gotify-client-cli${EXE} --help > /dev/null
+        env:
+          EXE: ${{ runner.os == 'Windows' && '.exe' || '' }}
+
+      - name: Package (Linux / macOS)
+        if: runner.os != 'Windows'
+        run: |
+          tar -czf "${ASSET}.tar.gz" -C dist gotify-client-cli
+          sha256sum "${ASSET}.tar.gz" > "${ASSET}.tar.gz.sha256"
+        env:
+          ASSET: ${{ matrix.asset }}
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/gotify-client-cli.exe -DestinationPath "${{ matrix.asset }}.zip"
+          (Get-FileHash "${{ matrix.asset }}.zip" -Algorithm SHA256).Hash.ToLower() + "  ${{ matrix.asset }}.zip" | Out-File "${{ matrix.asset }}.zip.sha256" -Encoding ascii
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ matrix.asset }}.tar.gz
+            ${{ matrix.asset }}.tar.gz.sha256
+            ${{ matrix.asset }}.zip
+            ${{ matrix.asset }}.zip.sha256
+          fail_on_unmatched_files: false
