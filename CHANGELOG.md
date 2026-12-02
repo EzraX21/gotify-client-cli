@@ -2,6 +2,13 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.2] - 2026-12-02
+
+### 变更
+
+- Release 只提供 Linux x64、Windows x64、macOS Apple Silicon 三个平台的产物，
+  不再构建 macOS Intel。`install.sh` 在 Intel Mac 上会提示改用源码安装。
+
 ## [0.2.1] - 2026-12-02
 
 ### 修复
