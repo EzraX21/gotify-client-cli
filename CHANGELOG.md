@@ -10,8 +10,10 @@
 
 ### 变更
 
-- 独立发布为 `gotify-client-cli`，依赖核心库 `gotify-client>=0.2.0`。
+- 独立成项目 `gotify-client-cli`，依赖核心库 `gotify-client>=0.2.0`。
 - 提供两个控制台命令：`gotify-client`（兼容老名字）与 `gotify-client-cli`。
+- **不发布到 PyPI**：Release 直接提供 Linux / Windows / macOS（x64 与 arm64）
+  的单文件可执行程序，下载即用，不需要装 Python。
 
 ### 新增
 

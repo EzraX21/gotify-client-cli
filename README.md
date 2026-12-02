@@ -22,21 +22,70 @@
 
 ## 📦 安装
 
-```bash
-# 推荐：作为独立命令行工具安装
-uv tool install gotify-client-cli
+### 方式一：下载可执行文件（推荐，不用装 Python）
 
-# 或用 pip
-pip install gotify-client-cli
+到 [Releases](https://github.com/EzraX21/gotify-client-cli/releases) 下载对应平台的文件：
+
+| 平台 | 文件 |
+| :--- | :--- |
+| Linux x86_64 | `gotify-client-cli-linux-x64.tar.gz` |
+| Windows x86_64 | `gotify-client-cli-windows-x64.zip` |
+| macOS Apple Silicon | `gotify-client-cli-macos-arm64.tar.gz` |
+| macOS Intel | `gotify-client-cli-macos-x64.tar.gz` |
+
+每个文件旁边都有 `.sha256`，可以先核对再运行。
+
+```bash
+# Linux / macOS：解压后加执行权限
+tar -xzf gotify-client-cli-linux-x64.tar.gz
+chmod +x gotify-client-cli
+./gotify-client-cli --version
+
+# Windows：解压 zip，在 PowerShell / cmd 里运行
+.\gotify-client-cli.exe --version
 ```
 
+> 想放进 `PATH`：Linux/macOS `sudo mv gotify-client-cli /usr/local/bin/`，
+> Windows 把解压目录加进系统 PATH。
+> 首次在 macOS 运行若提示「无法验证开发者」：右键 → 打开，或
+> `xattr -d com.apple.quarantine gotify-client-cli`（二进制没有签名）。
+> Windows 的 SmartScreen 提示同理，点「更多信息 → 仍要运行」。
+
+### 方式二：从源码装（需要 Python 3.10+）
+
+```bash
+# 用 uv（核心库会从 PyPI 自动装上）
+uv tool install git+https://github.com/EzraX21/gotify-client-cli
+```
+
+> 本包**不发布到 PyPI**，上面两种方式二选一即可。
 > 只想在 Python 代码里发推送？装核心库 `pip install gotify-client` 就够了，不需要本包。
 
 ## ⚙️ 配置
 
+两步：保存服务器地址和 App Token，然后确认能连上。
+
 ```bash
-# 交互式保存服务器地址与 App Token（token 输入时隐藏，存 ~/.gotify-client.json，权限 0600）
+# 1. 交互式保存（token 输入时隐藏，存 ~/.gotify-client.json，权限 0600）
 gotify-client config
+
+# 2. 确认服务器在线（/health 不需要 token）
+gotify-client health
+
+# 3. 发一条测试通知，手机上能收到就说明配好了
+gotify-client test
+```
+
+服务器地址只填根地址（`https://gotify.example.com`），不用带 `/message`。
+配置文件长这样，也可以手写：
+
+```json
+{
+  "server_url": "https://gotify.example.com",
+  "app_token": "A1b2C3d4E5f6G7h",
+  "default_title": "系统通知",
+  "default_priority": 5
+}
 ```
 
 也可以用环境变量：
