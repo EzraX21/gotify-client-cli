@@ -80,10 +80,7 @@ jobs:
         run: |
           WHEEL=$(ls dist/*.whl)
           uv venv /tmp/verify
-          # gotify-client 从 git 分支解析（核心库发版后这里会自动走 PyPI）
-          uv pip install --python /tmp/verify \
-            "gotify-client @ git+https://github.com/EzraX21/gotify-client@feat/split-out-cli" \
-            "${WHEEL}"
+          uv pip install --python /tmp/verify "${WHEEL}"
           /tmp/verify/bin/gotify-client --version
           /tmp/verify/bin/gotify-client-cli --version
           /tmp/verify/bin/python -m gotify_client_cli --version

@@ -370,7 +370,11 @@ wheels = [
 [[package]]
 name = "gotify-client"
 version = "0.2.0"
-source = { git = "https://github.com/EzraX21/gotify-client?branch=feat%2Fsplit-out-cli#422085b9e8f39cddbf62482c9d9c4c178d9efc4e" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/27/f9/855f295bbcdd29511d33ad5081493e48884728ed2a8afd2a81aa70c37588/gotify_client-0.2.0.tar.gz", hash = "sha256:67869b7405f3d5dc05ad888bf272a4b4068d9a30f957619c5fde77c5cb49dd1f", size = 10278, upload-time = "2026-12-02T13:34:56.636Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e7/a7/b3a55a7187e6541d7b4ee482f89f600fd247af0762dc4c6185994553b3bd/gotify_client-0.2.0-py3-none-any.whl", hash = "sha256:461e2ea0c52538054ecab6ce868ee6ac522c076a273c684f35b52cf719b8687b", size = 10772, upload-time = "2026-12-02T13:34:55.448Z" },
+]
 
 [[package]]
 name = "gotify-client-cli"
@@ -394,7 +398,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gotify-client", git = "https://github.com/EzraX21/gotify-client?branch=feat%2Fsplit-out-cli" },
+    { name = "gotify-client", specifier = ">=0.2.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=3.7.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0.0" },

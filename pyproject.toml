@@ -61,11 +61,6 @@ build-backend = "uv_build"
 module-root = "src"
 module-name = "gotify_client_cli"
 
-# gotify-client 0.2.0 还没发布到 PyPI（核心库拆分的 PR 待合并），
-# 先用 git 分支解析。核心库发版后删掉这段、只留上面的 "gotify-client>=0.2.0"。
-[tool.uv.sources]
-gotify-client = { git = "https://github.com/EzraX21/gotify-client", branch = "feat/split-out-cli" }
-
 [tool.ruff]
 line-length = 100
 target-version = "py310"
