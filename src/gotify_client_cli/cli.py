@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 import typer
-from gotify_client import __version__
 from gotify_client.client import (
     CONFIG_FILE_PATH,
     GotifyNotifier,
@@ -19,6 +18,8 @@ from rich.console import Console
 from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
+
+from . import __version__
 
 app = typer.Typer(
     name="gotify-client-cli",

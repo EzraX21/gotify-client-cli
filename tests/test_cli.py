@@ -29,6 +29,20 @@ class TestVersionAndHelp:
         assert result.exit_code == 0
         assert "gotify-client" in result.output
 
+    def test_version_is_cli_package_version(self, isolated_home):
+        """打出来的必须是 CLI 自己的版本，不是核心库 gotify_client 的版本。
+
+        两者独立发版，混用时用户会以为装错了包（0.2.0 的 release 就踩过这个坑）。
+        """
+        import gotify_client
+
+        import gotify_client_cli
+
+        result = runner.invoke(app, ["--version"])
+        assert gotify_client_cli.__version__ in result.output
+        if gotify_client.__version__ != gotify_client_cli.__version__:
+            assert gotify_client.__version__ not in result.output
+
     def test_help_lists_commands(self, isolated_home):
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0

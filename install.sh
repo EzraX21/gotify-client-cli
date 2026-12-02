@@ -57,10 +57,19 @@ case "$arch" in
         ;;
 esac
 
-if [ "$platform" = "linux" ] && [ "$cpu" = "arm64" ]; then
-    echo "暂未提供 Linux arm64 的可执行文件，可以改用源码安装：" >&2
+# 没有对应预编译产物时退回源码安装（需要 Python 3.10+）
+source_install_hint() {
+    echo "暂未提供 $1 的可执行文件，可以改用源码安装（需要 Python 3.10+）：" >&2
     echo "  uv tool install git+https://github.com/$REPO" >&2
+    echo "  或：pip install git+https://github.com/$REPO" >&2
     exit 1
+}
+
+if [ "$platform" = "linux" ] && [ "$cpu" = "arm64" ]; then
+    source_install_hint "Linux arm64"
+fi
+if [ "$platform" = "macos" ] && [ "$cpu" = "x64" ]; then
+    source_install_hint "macOS Intel"
 fi
 
 asset="$BIN-$platform-$cpu.tar.gz"

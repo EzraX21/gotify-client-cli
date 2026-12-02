@@ -2,7 +2,7 @@
 name = "gotify-client-cli"
 # 注意：uv_build 0.13.x 不支持 dynamic = ["version"]，因此版本号在此处静态声明。
 # 它必须与 src/gotify_client_cli/__init__.py 的 __version__ 保持一致。
-version = "0.2.1"
+version = "0.2.2"
 description = "gotify-client 的命令行工具（Typer + Rich 彩色终端），依赖核心库 gotify-client"
 readme = "README.md"
 license = { text = "MIT" }

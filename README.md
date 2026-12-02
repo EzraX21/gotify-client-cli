@@ -56,7 +56,6 @@ curl -fsSL https://raw.githubusercontent.com/EzraX21/gotify-client-cli/main/inst
 | Linux x86_64 | `gotify-client-cli-linux-x64.tar.gz` |
 | Windows x86_64 | `gotify-client-cli-windows-x64.zip` |
 | macOS Apple Silicon | `gotify-client-cli-macos-arm64.tar.gz` |
-| macOS Intel | `gotify-client-cli-macos-x64.tar.gz` |
 
 每个文件旁边都有 `.sha256`，可以先核对再运行。
 
@@ -76,6 +75,7 @@ chmod +x gotify-client-cli
 uv tool install git+https://github.com/EzraX21/gotify-client-cli
 ```
 
+> macOS Intel 暂不提供预编译产物，用方式三从源码安装。
 > 本包**不发布到 PyPI**，上面三种方式选一种即可。
 > 只想在 Python 代码里发推送？装核心库 `pip install gotify-client` 就够了，不需要本包。
 
