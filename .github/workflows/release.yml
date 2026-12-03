@@ -75,3 +75,19 @@ jobs:
             ${{ matrix.asset }}.zip
             ${{ matrix.asset }}.zip.sha256
           fail_on_unmatched_files: false
+
+  record-deployment:
+    name: record deployment
+    needs: build
+    runs-on: ubuntu-latest
+    # 每次打 tag 发布都记一条部署：GitHub 的 Deployments 里能看到版本和状态，
+    # 也方便以后接环境审批/回滚。
+    environment:
+      name: release
+      url: https://github.com/EzraX21/gotify-client-cli/releases/tag/${{ github.ref_name }}
+    steps:
+      - name: Summary
+        run: |
+          echo "### 已发布 ${{ github.ref_name }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "产物：linux-x64 / windows-x64 / macos-arm64（含 sha256）" >> "$GITHUB_STEP_SUMMARY"
